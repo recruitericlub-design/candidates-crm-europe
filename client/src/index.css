@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: #F5F5F7;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F8F9FA;
+    --bg-elevated: #FFFFFF;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --text-primary: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --text-muted: #86868B;
+    --accent: #0071E3;
+    --accent-light: #F0F6FF;
+  }
+
+  .dark {
+    --bg-app: #080c14;
+    --bg-surface: #0e1422;
+    --bg-card: #121828;
+    --bg-card-hover: #182035;
+    --bg-elevated: #1a2238;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #3b82f6;
+    --accent-light: rgba(59, 130, 246, 0.12);
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-user-select: text;
+    user-select: text;
+    letter-spacing: -0.011em;
+  }
+}
+
+/* Crisp & visible text selection across the CRM */
+::selection {
+  background-color: rgba(59, 130, 246, 0.45);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: rgba(59, 130, 246, 0.45);
+  color: #ffffff;
+}
+
+/* Ensure all text content, chat messages, notes, and table cells allow fluid mouse text selection and copying */
+p, span, h1, h2, h3, h4, h5, h6, pre, code, blockquote, label, td, th, li {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Slick minimal modern scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.kanban-column {
+  min-height: calc(100vh - 160px);
+}
+
+/* Bitrix24 Authentic Glassmorphism Theme */
+.bitrix-wallpaper {
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(14, 28, 54, 0.42) 0%, rgba(15, 23, 42, 0.55) 100%),
+    url('/wallpaper.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.bitrix-glass {
+  background: rgba(15, 25, 52, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bitrix-glass-nav {
+  background: rgba(12, 22, 45, 0.38);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bitrix-glass-sidebar {
+  background: rgba(10, 20, 42, 0.32);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bitrix-widget-card {
+  background: rgba(17, 28, 55, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Mobile-First CRM UX & Touch Optimizations (mobile-crm-ux standard)
+   ========================================================================== */
+
+/* Eliminate 300ms mobile tap delay and remove tap highlight overlay */
+button, a, input, select, textarea, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe Area Insets for iOS Home Indicator & Notch / Android Gesture Bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+}
+
+/* Dynamic Viewport Height helpers (prevents mobile browser address bar clipping) */
+.h-dvh {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.min-h-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.max-h-dvh {
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+/* Inertial momentum scrolling on iOS */
+.touch-momentum {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Prevent unwanted pull-down page bounce inside modals and chat timeline */
+.overscroll-contain {
+  overscroll-behavior-y: contain;
+}
+
+
+
