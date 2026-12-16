@@ -31,5 +31,5 @@ jobs:
       - name: Ping Supabase Database
         working-directory: server
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres.sbqjusveuwvnfizxbtnv:Elitkamen88@aws-1-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require' }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: node scripts/keep-supabase-alive.js
