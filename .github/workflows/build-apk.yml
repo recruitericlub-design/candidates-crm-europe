@@ -73,6 +73,7 @@ jobs:
           name: OnlineCRM-Gateway-Signed-APK
           path: build-output/OnlineCRM-Gateway.apk
           if-no-files-found: error
+          retention-days: 1
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
